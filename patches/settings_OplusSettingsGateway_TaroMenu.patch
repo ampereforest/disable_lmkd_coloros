@@ -1,0 +1,115 @@
+--- a/com/oplus/settings/gateway/OplusSettingsGateway.smali
++++ b/com/oplus/settings/gateway/OplusSettingsGateway.smali
+@@ -982,16 +982,42 @@
+     return v1
+ 
+     :cond_8
++    const-string v0, "com.oplus.settings.feature.othersettings.taro.TaroMenuFragment"
++
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_12
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_12
++    const-string v0, "com.oplus.settings.feature.othersettings.taro.TaroCustomAboutCardFragment"
++
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_1c
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_1c
+     move v0, v1
+ 
+-    :goto_9
++    :goto_1d
+     sget-object v2, Lcom/oplus/settings/gateway/OplusSettingsGateway;->ENTRY_FRAGMENTS:[Ljava/lang/String;
+ 
+     array-length v3, v2
+ 
+     const/4 v4, 0x1
+ 
+-    if-ge v0, v3, :cond_1b
++    if-ge v0, v3, :cond_2f
+ 
+     aget-object v2, v2, v0
+ 
+@@ -999,35 +1025,35 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_18
++    if-eqz v2, :cond_2c
+ 
+     return v4
+ 
+-    :cond_18
++    :cond_2c
+     add-int/lit8 v0, v0, 0x1
+ 
+-    goto :goto_9
++    goto :goto_1d
+ 
+-    :cond_1b
++    :cond_2f
+     invoke-static {}, Lcom/oplus/settings/gateway/OplusSettingsGateway;->getEntryFragmentsForBrand()[Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+-    if-eqz v0, :cond_35
++    if-eqz v0, :cond_49
+ 
+     array-length v2, v0
+ 
+-    if-nez v2, :cond_25
++    if-nez v2, :cond_39
+ 
+-    goto :goto_35
++    goto :goto_49
+ 
+-    :cond_25
++    :cond_39
+     array-length v2, v0
+ 
+     move v3, v1
+ 
+-    :goto_27
+-    if-ge v3, v2, :cond_35
++    :goto_3b
++    if-ge v3, v2, :cond_49
+ 
+     aget-object v5, v0, v3
+ 
+@@ -1035,16 +1061,16 @@
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_32
++    if-eqz v5, :cond_46
+ 
+     return v4
+ 
+-    :cond_32
++    :cond_46
+     add-int/lit8 v3, v3, 0x1
+ 
+-    goto :goto_27
++    goto :goto_3b
+ 
+-    :cond_35
+-    :goto_35
++    :cond_49
++    :goto_49
+     return v1
+ .end method

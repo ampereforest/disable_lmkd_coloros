@@ -41,3 +41,11 @@ Modern Android ROMs (especially ColorOS / HyperOS / OneUI) aggressively terminat
 ## Porting to Non-ColorOS ROMs
 
 The core daemon (`vendor/bin/memkiller_ctl.sh`), `init` `.rc`, SELinux CIL rules, and `MemFillTest` app are completely ROM-agnostic and **should work on AOSP, LineageOS, HyperOS, OneUI, or any Android 13–17 ROM** by reading the same two properties (`persist.sys.oplus.disable_mem_killer` and `persist.sys.oplus.mem_killer_floor_mb`, or renaming them to your ROM namespace). Only `sys_custom_osense_memory_config.xml` and the COUI `Settings.apk` widget classes are ColorOS-specific.
+
+## Zero-Loop One-Shot Architecture & Taro's Menu Integration (ColorOS 17)
+
+This repository is synced with [**ampereforest/taros-menu-coloros**](https://github.com/ampereforest/taros-menu-coloros):
+
+- **Zero-loop native C one-shot controller (`vendor/src/cos17_memkiller_ctl.c`)**: Replaces the legacy polling shell loop (`vendor/bin/memkiller_ctl.sh`, kept for reference) with an event-driven `oneshot` native binary triggered only on boot or when `persist.sys.oplus.disable_mem_killer` / `persist.sys.oplus.mem_killer_floor_mb` changes.
+- **Zero-AVC `init` `lmkd.reinit` (`vendor/etc/init/cos17_memkiller.rc`)**: `init` re-initializes `lmkd` directly on `sys.lmk.minfree_levels=*` property updates (avoiding `lmkd_prop` neverallow denials in `u:r:cos17_memkiller:s0`).
+- **Taro's Menu UI (`patches/settings_MoreSystemSettingsFragment_TaroMenu.patch`, `patches/settings_OplusSettingsGateway_TaroMenu.patch`)**: In ColorOS 17 builds using [**taros-menu-coloros**](https://github.com/ampereforest/taros-menu-coloros), the **Disable memory killer** toggle and `0–500 MB` floor slider live in **Settings > Additional settings > Taro's Menu** (the standalone Developer Options patch in `patches/settings_OplusDevelopmentSettingsDashboardFragment_MemKiller.patch` remains available for standalone integrations).

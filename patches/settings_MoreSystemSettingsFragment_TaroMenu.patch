@@ -1,0 +1,76 @@
+--- a/com/oplus/settings/feature/othersettings/MoreSystemSettingsFragment.smali
++++ b/com/oplus/settings/feature/othersettings/MoreSystemSettingsFragment.smali
+@@ -193,6 +193,73 @@
+     return p0
+ .end method
+ 
++.method public onCreate(Landroid/os/Bundle;)V
++    .registers 6
++
++    invoke-super {p0, p1}, Lcom/android/settings/dashboard/DashboardFragment;->onCreate(Landroid/os/Bundle;)V
++
++    const-string v0, "taros_menu"
++
++    invoke-virtual {p0, v0}, Lcom/android/settings/core/InstrumentedPreferenceFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
++
++    move-result-object v1
++
++    if-nez v1, :cond_40
++
++    const-string v1, "advanced_category"
++
++    invoke-virtual {p0, v1}, Lcom/android/settings/core/InstrumentedPreferenceFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
++
++    move-result-object v1
++
++    instance-of v2, v1, Landroidx/preference/PreferenceGroup;
++
++    if-eqz v2, :cond_18
++
++    check-cast v1, Landroidx/preference/PreferenceGroup;
++
++    goto :goto_1c
++
++    :cond_18
++    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getPreferenceScreen()Landroidx/preference/PreferenceScreen;
++
++    move-result-object v1
++
++    :goto_1c
++    if-eqz v1, :cond_40
++
++    invoke-virtual {v1}, Landroidx/preference/PreferenceGroup;->getContext()Landroid/content/Context;
++
++    move-result-object v2
++
++    new-instance v3, Lcom/oplus/settings/widget/preference/SettingsSimpleJumpPreference;
++
++    invoke-direct {v3, v2}, Lcom/oplus/settings/widget/preference/SettingsSimpleJumpPreference;-><init>(Landroid/content/Context;)V
++
++    invoke-virtual {v3, v0}, Landroidx/preference/Preference;->setKey(Ljava/lang/String;)V
++
++    const-string v0, "Taro\'s Menu"
++
++    invoke-virtual {v3, v0}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
++
++    const/16 v0, 0x988
++
++    invoke-virtual {v3, v0}, Landroidx/preference/Preference;->setOrder(I)V
++
++    const/4 v0, 0x0
++
++    invoke-virtual {v3, v0}, Landroidx/preference/Preference;->setIconSpaceReserved(Z)V
++
++    const-string v0, "com.oplus.settings.feature.othersettings.taro.TaroMenuFragment"
++
++    invoke-virtual {v3, v0}, Landroidx/preference/Preference;->setFragment(Ljava/lang/String;)V
++
++    invoke-virtual {v1, v3}, Landroidx/preference/PreferenceGroup;->addPreference(Landroidx/preference/Preference;)Z
++
++    :cond_40
++    return-void
++.end method
++
+ .method public onDetach()V
+     .registers 1
+ 
